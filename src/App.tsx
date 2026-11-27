@@ -7,7 +7,8 @@ import { buildRound, createBlankCoursePack, getStarterCoursePacks, loadCoursePac
 type Screen = "catalog" | "intro" | "play" | "result";
 type Result = { win: boolean; accuracy: number; correct: number; wrong: number; score: number };
 type SoundState = ReturnType<typeof useSound>;
-const A = "/assets/figma-desktop";
+const publicAsset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+const A = publicAsset("assets/figma-desktop");
 
 function Icon({ src, className = "" }: { src: string; className?: string }) {
   return <img className={`svg-icon ${className}`} src={src} alt="" aria-hidden="true" />;
@@ -286,7 +287,7 @@ function Blueprint({ finish, sound, level, items, zones, roundSize, sessionKey }
 }
 function DropZone({ label, displayLabel, asset, tone, hovered }: { label: BlueprintItem["zone"]; displayLabel?: string; asset?: string; tone?: string; hovered: BlueprintItem["zone"] | null }) {
   const zoneTone = tone || label.toLowerCase();
-  const assetUrl = asset ? (asset.startsWith("/") ? asset : `/assets/blueprint-builder/icons/${asset}`) : null;
+  const assetUrl = asset ? publicAsset(asset.startsWith("/") ? asset : `assets/blueprint-builder/icons/${asset}`) : null;
   return <div data-blueprint-zone={label} className={`drop-zone ${zoneTone} ${hovered === label ? "drop-hover" : ""}`}>{assetUrl ? <span className="zone-icon" style={{ "--zone-icon": `url(${assetUrl})` } as React.CSSProperties}/> : <span className="zone-letter">{displayLabel?.slice(0, 1) || label.slice(0, 1)}</span>}<strong>{displayLabel || label}</strong></div>;
 }
 
