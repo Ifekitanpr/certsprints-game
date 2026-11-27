@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { games, type GameId } from "./data";
 import { useSound } from "./useSound";
-import { buildRound, createBlankCoursePack, getStarterCoursePacks, loadCoursePack, loadCoursePacks, loadProgress, resetCoursePack, saveCoursePack, saveCoursePacks, saveProgress, shuffle, type BlueprintItem, type CoursePack, type GameItem, type LevelDefinition, type LogicItem, type MindsetItem, type NarrativeItem, type ProgressStore } from "./content";
+import { buildRound, createBlankCoursePack, getStarterCoursePacks, loadActiveCourseId, loadCoursePack, loadCoursePacks, loadProgress, resetCoursePack, saveActiveCourseId, saveCoursePack, saveCoursePacks, saveProgress, shuffle, type BlueprintItem, type CoursePack, type GameItem, type LevelDefinition, type LogicItem, type MindsetItem, type NarrativeItem, type ProgressStore } from "./content";
 
 type Screen = "catalog" | "intro" | "play" | "result";
 type Result = { win: boolean; accuracy: number; correct: number; wrong: number; score: number };
@@ -22,7 +22,10 @@ export default function App() {
   const [game, setGame] = useState<GameId | null>(previewGame);
   const [screen, setScreen] = useState<Screen>(previewScreen || (previewGame ? "intro" : "catalog"));
   const [result, setResult] = useState<Result | null>(previewScreen === "result" ? { win: new URLSearchParams(window.location.search).get("win") !== "0", accuracy: 78, correct: 7, wrong: 3, score: 1480 } : null);
-  const [course, setCourse] = useState<CoursePack>(() => loadCoursePacks().find(pack => pack.id === requestedCourseId) || loadCoursePack());
+  const [course, setCourse] = useState<CoursePack>(() => {
+    const packs = loadCoursePacks();
+    return packs.find(pack => pack.id === (requestedCourseId || loadActiveCourseId())) || packs.find(pack => pack.id === "ccmp") || loadCoursePack();
+  });
   const [progress, setProgress] = useState<ProgressStore>(() => loadProgress(course.id));
   const [levelIndex, setLevelIndex] = useState(0);
   const sound = useSound();
@@ -31,6 +34,7 @@ export default function App() {
     const next = loadCoursePacks().find(pack => pack.id === id);
     if (!next) return;
     saveCoursePack(next);
+    saveActiveCourseId(id);
     setCourse(structuredClone(next));
     setProgress(loadProgress(next.id));
     setGame(null);

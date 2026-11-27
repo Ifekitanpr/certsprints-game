@@ -38,13 +38,14 @@ const levels: LevelDefinition[] = [
   { id: "expert", name: "Expert", difficulty: "Expert", multiplier: 3, passMark: 80, roundSize: 14 },
 ];
 
-export const defaultCoursePack: CoursePack = pmpCoursePack;
+export const defaultCoursePack: CoursePack = ccmpCoursePack;
 
 export type GameProgress = { unlockedLevel: number; highScores: Record<string, number>; lifetimeScore: number };
 export type ProgressStore = Record<GameId, GameProgress>;
 
 const CONTENT_KEY = "certsprints-game-content-v1";
 const CONTENT_LIBRARY_KEY = "certsprints-game-course-library-v1";
+const ACTIVE_COURSE_KEY = "certsprints-game-active-course-v1";
 const PROGRESS_KEY = "certsprints-game-progress-v1";
 const RECENT_KEY = "certsprints-game-recent-v1";
 const freshProgress = (): ProgressStore => ({
@@ -77,7 +78,7 @@ export function loadCoursePacks(): CoursePack[] {
     const parsed = saved ? JSON.parse(saved) as CoursePack[] : [];
     const valid = parsed.filter(pack => pack?.id && pack?.games && Array.isArray(pack.levels));
     const active = loadCoursePack();
-    const builtIns = [structuredClone(defaultCoursePack), structuredClone(ccmpCoursePack)];
+    const builtIns = [structuredClone(ccmpCoursePack), structuredClone(pmpCoursePack)];
     const withSaved = builtIns.map(pack => {
       const savedPack = valid.find(candidate => candidate.id === pack.id);
       if (!savedPack) return pack;
@@ -96,6 +97,14 @@ export function saveCoursePacks(packs: CoursePack[]) {
   localStorage.setItem(CONTENT_LIBRARY_KEY, JSON.stringify(packs));
 }
 
+export function loadActiveCourseId() {
+  return localStorage.getItem(ACTIVE_COURSE_KEY) || "ccmp";
+}
+
+export function saveActiveCourseId(courseId: string) {
+  localStorage.setItem(ACTIVE_COURSE_KEY, courseId);
+}
+
 export function resetCoursePack() {
   localStorage.removeItem(CONTENT_KEY);
   localStorage.removeItem(CONTENT_LIBRARY_KEY);
@@ -103,7 +112,7 @@ export function resetCoursePack() {
 }
 
 export function getStarterCoursePacks() {
-  return [structuredClone(defaultCoursePack), structuredClone(ccmpCoursePack)];
+  return [structuredClone(ccmpCoursePack), structuredClone(pmpCoursePack)];
 }
 
 export function createBlankCoursePack(name = "New certification course"): CoursePack {
