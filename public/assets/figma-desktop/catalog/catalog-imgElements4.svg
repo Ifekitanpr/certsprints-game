@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16.5" height="16.5" viewBox="0 0 16.5 16.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="elements">
+<path id="Vector" d="M6.375 15.75H10.125C12.5906 15.75 13.8234 15.75 14.6532 15.069C14.8051 14.9444 14.9444 14.8051 15.069 14.6532C15.75 13.8234 15.75 12.5906 15.75 10.125C15.75 7.65939 15.75 6.42658 15.069 5.59682C14.9444 5.44492 14.8051 5.30563 14.6532 5.18097C13.8234 4.5 12.5906 4.5 10.125 4.5H6.375C3.90939 4.5 2.67658 4.5 1.84682 5.18097C1.69492 5.30563 1.55563 5.44492 1.43097 5.59682C0.750001 6.42658 0.750001 7.65939 0.750001 10.125C0.750001 12.5906 0.750001 13.8234 1.43097 14.6532C1.55563 14.8051 1.69492 14.9444 1.84682 15.069C2.67658 15.75 3.90939 15.75 6.375 15.75Z" stroke-width="1.5" stroke-linecap="round" stroke="#0F172A"/>
+<path id="Vector_2" d="M8.25 4.5V3C8.25 2.58579 8.58579 2.25 9 2.25C9.41421 2.25 9.75 1.91421 9.75 1.5V0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0F172A"/>
+<path id="Vector_3" d="M6.75 11.25L5.625 10.125M5.625 10.125L4.5 9M5.625 10.125L4.5 11.25M5.625 10.125L6.75 9" stroke-width="1.5" stroke-linecap="round" stroke="#0F172A"/>
+<path id="Vector_4" d="M12 10.875L12 9.375" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#0F172A"/>
+</g>
+</svg>

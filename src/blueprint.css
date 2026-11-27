@@ -1,0 +1,345 @@
+.blueprint-arena .arena-field,
+.blueprint-arena .stage {
+  min-height: 920px;
+}
+
+.blueprint-live {
+  width: min(720px, calc(100vw - 48px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: start;
+  margin: 22px auto 0;
+}
+
+.blueprint-hud {
+  width: min(500px, 100%);
+  min-height: 48px;
+  background: #030507;
+  color: #fff;
+  border: 1px solid #ffffff2b;
+  border-radius: 16px;
+  padding: 7px 16px;
+  display: grid;
+  grid-template-columns: 72px 1fr 62px;
+  align-items: center;
+  box-shadow: 0 12px 24px #003f8466;
+}
+.blueprint-hud > div:first-child { border-right: 1px solid #ffffff24; }
+.blueprint-hud > div:last-child { border-left: 1px solid #ffffff24; padding-left: 16px; }
+.blueprint-hud small {
+  display: block;
+  text-transform: uppercase;
+  color: #8d8f94;
+  font-weight: 800;
+  font-size: 8px;
+  letter-spacing: .04em;
+}
+.blueprint-hud strong { font: 800 18px/1 Eina, sans-serif; }
+.blueprint-hud .faults { color: #ff2844; }
+.integrity-bar { padding: 0 17px; }
+.integrity-bar small { display: flex; justify-content: space-between; }
+.integrity-bar small b { color: #8d8f94; }
+.integrity-bar span {
+  display: block;
+  height: 5px;
+  background: #252a30;
+  border-radius: 99px;
+  margin-top: 5px;
+  overflow: hidden;
+}
+.integrity-bar i {
+  display: block;
+  height: 100%;
+  background: #25cb74;
+  border-radius: inherit;
+  transition: width .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+.blueprint-helpbar {
+  width: min(500px, 100%);
+  min-height: 38px;
+  margin-top: 12px;
+  padding: 8px 10px 8px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #ffffff35;
+  border-radius: 10px;
+  background: #034f9f73;
+  color: #eaf5ff;
+  box-shadow: 0 8px 18px #003d7f24;
+  backdrop-filter: blur(7px);
+}
+.blueprint-helpbar span { font-size: 10px; line-height: 1.4; }
+.blueprint-helpbar b { color: #fff; }
+.blueprint-helpbar button {
+  flex: 0 0 auto;
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid #ffffff73;
+  border-radius: 7px;
+  background: #ffffff17;
+  color: #fff;
+  font: 700 9px Eina, sans-serif;
+  cursor: pointer;
+}
+.blueprint-helpbar button:hover { background: #ffffff2b; }
+.blueprint-hint {
+  width: min(500px, 100%);
+  margin-top: 8px;
+  padding: 10px 13px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  border-radius: 9px;
+  background: #fff7e8;
+  color: #5d4111;
+  box-shadow: 0 8px 18px #003d7f24;
+}
+.blueprint-hint b { color: #df7000; font-size: 10px; }
+.blueprint-hint span { font-size: 10px; line-height: 1.45; }
+.blueprint-hint + .mission-objective { margin-top: 14px; }
+
+.mission-objective {
+  width: min(440px, 92%);
+  background: #fff;
+  border-radius: 13px;
+  padding: 15px 32px;
+  box-shadow: 0 12px 24px #003d7f3d;
+  text-align: left;
+  margin-top: 32px;
+}
+.mission-objective small {
+  color: #155ce7;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: .05em;
+  font-size: 8px;
+}
+.mission-objective h2 {
+  margin: 5px 0 0;
+  text-transform: uppercase;
+  font: 800 14px/1.25 Eina, sans-serif;
+  color: #1b2436;
+}
+.mission-objective u { color: #155ce7; text-underline-offset: 2px; }
+
+.live-build-area {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas: "inputs outputs" "card card" "tools trash";
+  column-gap: 16px;
+  row-gap: 38px;
+  width: min(600px, 100%);
+  margin-top: 26px;
+  align-items: center;
+}
+.live-build-area .drop-zone {
+  position: relative;
+  min-height: 126px;
+  background: #fff;
+  color: #151d2d;
+  border: 4px dashed #ccd7e5;
+  border-radius: 27px;
+  box-shadow: 0 12px 22px #00386f42;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  text-align: center;
+  overflow: hidden;
+  transition: transform .3s cubic-bezier(.23, 1, .32, 1), border-color .3s cubic-bezier(.23, 1, .32, 1), box-shadow .3s cubic-bezier(.23, 1, .32, 1), background-color .3s cubic-bezier(.23, 1, .32, 1);
+}
+.live-build-area .drop-zone.inputs { grid-area: inputs; }
+.live-build-area .drop-zone.outputs { grid-area: outputs; }
+.live-build-area .drop-zone.tools { grid-area: tools; }
+.live-build-area .drop-zone.trash { grid-area: trash; }
+.live-build-area.is-dragging .drop-zone {
+  border-color: #2563eb4d;
+  background: #f8fafc;
+  animation: blueprintPulseBorder 2s infinite ease-in-out;
+}
+.live-build-area .drop-zone.drop-hover {
+  transform: scale(1.05);
+  border-color: #2563eb;
+  border-style: solid;
+  background: #eff6ff;
+  box-shadow: 0 0 30px #2563eb66;
+  animation: none;
+}
+.live-build-area .drop-zone.trash.drop-hover {
+  border-color: #ef4444;
+  background: #fef2f2;
+  box-shadow: 0 0 30px #ef444466;
+}
+@keyframes blueprintPulseBorder {
+  0%, 100% { border-color: #2563eb33; }
+  50% { border-color: #2563eb99; }
+}
+.live-build-area .drop-zone strong {
+  font: 800 13px/1.05 Eina, sans-serif;
+  text-transform: uppercase;
+  max-width: 132px;
+}
+.live-build-area .drop-zone .zone-icon {
+  position: relative;
+  right: auto;
+  top: auto;
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  background: #eaf2ff;
+  color: #155ee8;
+  display: grid;
+  place-items: center;
+}
+.live-build-area .zone-icon::after {
+  content: "";
+  width: 30px;
+  height: 30px;
+  background: currentColor;
+  mask: var(--zone-icon) center / contain no-repeat;
+  -webkit-mask: var(--zone-icon) center / contain no-repeat;
+}
+.live-build-area .drop-zone.inputs .zone-icon { background: #eaf2ff; color: #155ee8; }
+.live-build-area .drop-zone.outputs .zone-icon { background: #f7edff; color: #9810fa; }
+.live-build-area .drop-zone.tools .zone-icon { background: #fff2e6; color: #ff5b0a; }
+.live-build-area .drop-zone.trash .zone-icon { background: #fff0f0; color: #e90915; }
+.live-build-area .live-card {
+  grid-area: card;
+  position: relative;
+  z-index: 10;
+  justify-self: center;
+  width: 300px;
+  height: 154px;
+  background: #fff;
+  color: #0f172a;
+  border: 6px solid #ff7418;
+  border-radius: 32px;
+  box-shadow: 0 16px 28px #00376f70;
+  text-align: center;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  cursor: grab;
+  touch-action: none;
+  transition: transform .1s linear, box-shadow .2s ease, opacity .3s ease, background-color .3s ease, border-color .3s ease;
+}
+.live-build-area .live-card:active { cursor: grabbing; }
+.live-build-area .live-card.placed { pointer-events: none; }
+.live-build-area.is-dragging .live-card {
+  pointer-events: none;
+  box-shadow: 0 40px 80px #000000b3;
+}
+.live-build-area .live-card.feedback-correct {
+  background: #22c55e;
+  border-color: #fff;
+  scale: .9;
+  opacity: 0;
+}
+.live-build-area .live-card.feedback-wrong {
+  background: #ef4444;
+  border-color: #fff;
+  scale: .9;
+  opacity: 0;
+}
+.live-build-area .live-card > small {
+  position: static !important;
+  color: #ff7418;
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .05em;
+}
+.live-build-area .live-card h2 {
+  font: 900 italic 22px/1.05 Eina, sans-serif;
+  margin: 0;
+  max-width: 250px;
+  text-transform: uppercase;
+}
+.scan-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: #f97316;
+  animation: blueprintScanLine 2s infinite linear;
+  pointer-events: none;
+}
+@keyframes blueprintScanLine {
+  0% { top: 0%; opacity: 0; }
+  50% { opacity: .2; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.blueprint-arena .arena-field:has(.blueprint-live.screen-flash-red) {
+  animation: blueprintFlashRed .4s ease-out forwards;
+}
+@keyframes blueprintFlashRed {
+  0% { box-shadow: inset 0 0 0 9999px #ef444400; }
+  20% { box-shadow: inset 0 0 0 9999px #ef44444d; }
+  100% { box-shadow: inset 0 0 0 9999px #ef444400; }
+}
+
+.blueprint-instruction {
+  margin: 38px 0 20px;
+  color: #ffffff66;
+  text-transform: uppercase;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .24em;
+  text-shadow: 0 1px 3px #003d7980;
+}
+
+.game-card .primary .svg-icon { width: 16px; height: 16px; object-fit: contain; }
+.blueprint-live-result { max-width: 800px; }
+.blueprint-live-result > p { max-width: 540px; margin: 0 auto 26px; text-align: center; color: #64748b; line-height: 1.55; }
+.blueprint-live-result .result-stats { grid-template-columns: 1fr 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+.blueprint-live-result .green { color: #18a957; }
+.blueprint-live-result .result-actions { justify-content: center; gap: 12px; }
+
+@media (min-width: 901px) {
+  .blueprint-arena .course-switch.dark {
+    width: 104px;
+    justify-content: space-between;
+    background: #fff;
+    color: #173156;
+  }
+  .blueprint-arena .course-switch.dark span { display: none; }
+}
+
+@media (max-width: 900px) {
+  .blueprint-arena .arena-field,
+  .blueprint-arena .stage { min-height: 1040px; }
+  .blueprint-live { width: 100%; margin-top: 8px; }
+  .blueprint-hud { grid-template-columns: 66px 1fr 58px; min-height: 48px; border-radius: 14px; padding: 7px 10px; }
+  .blueprint-hud > div:last-child { padding-left: 9px; }
+  .integrity-bar { padding: 0 9px; }
+  .blueprint-helpbar { align-items: flex-start; }
+  .blueprint-helpbar span { max-width: 220px; }
+  .mission-objective { margin-top: 24px; padding: 15px 18px; border-radius: 14px; }
+  .mission-objective h2 { font-size: 13px; }
+  .live-build-area { gap: 12px; row-gap: 44px; width: 100%; margin-top: 24px; }
+  .live-build-area .drop-zone { min-height: 128px; border-radius: 24px; padding: 10px; }
+  .live-build-area .drop-zone strong { font-size: 12px; }
+  .live-build-area .live-card { width: min(280px, 82vw); height: 154px; border-radius: 30px; }
+  .live-build-area .live-card h2 { font-size: 23px; }
+  .blueprint-instruction { margin-top: 44px; font-size: 8px; letter-spacing: .18em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-build-area.is-dragging .drop-zone,
+  .scan-overlay { animation: none; }
+  .blueprint-arena .arena-field:has(.blueprint-live.screen-flash-red) {
+    animation-duration: .2s;
+  }
+}
